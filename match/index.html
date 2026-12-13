@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model Match Studio - Download - RapidRC Studio</title><meta name="description" content="Compares the ETABS model with the Revit model and lists every difference and modelling mistake."><link rel="icon" href="https://admin.rapidrc.studio/icons/email-mark.png">
+<style>*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:#0E1F3F;color:#fff;line-height:1.6}
+a{color:#F28C28}header{display:flex;align-items:center;gap:10px;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.12)}
+header img{width:32px;height:32px}header a{color:#fff;text-decoration:none;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:40px 24px 56px}.muted{color:#B5C3DE}.small{font-size:13px}
+.app{display:flex;align-items:center;gap:16px}.mark{width:56px;height:56px;border-radius:14px;background:#1D4ED8;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;flex:none}
+h1{font-size:26px;font-weight:600;margin:0}.btn{display:inline-flex;align-items:center;gap:8px;background:#1D4ED8;color:#fff;text-decoration:none;border-radius:10px;padding:12px 22px;font-size:16px;font-weight:600}
+.btn:hover{background:#2B5CF0}.btn:focus-visible{outline:3px solid #F28C28;outline-offset:2px}
+ol{padding-left:20px;color:#D6DEEC}li{margin:6px 0}.card{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:20px}
+.list a{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none}.list a:hover b{color:#F28C28}</style></head><body>
+<header><img src="https://admin.rapidrc.studio/icons/email-mark.png" alt=""><a href="/">RapidRC Studio</a></header>
+<main><div class="app"><div class="mark" aria-hidden="true">M</div><div><h1>Model Match Studio</h1>
+<div class="muted small" id="ver">Windows 10 and 11</div></div></div>
+<p style="margin:20px 0 24px;color:#D6DEEC">Compares the ETABS model with the Revit model and lists every difference and modelling mistake.</p>
+<a class="btn" id="dl" href="#">Download</a>
+<p class="small muted" id="err" hidden>The download isn't available right now. Contact support@rapidrc.studio.</p>
+<div class="card"><ol><li>Download the file and unzip it.</li><li>Open <b>ModelMatchStudio.exe</b>.</li>
+<li>Sign in with your email, or select <b>Activate</b> and enter the code from your welcome email.</li></ol>
+<p class="small muted">A RapidRC Studio license is needed to use the program. The program updates itself.</p></div>
+<p class="small muted" style="margin-top:28px">Need help? <a href="mailto:support@rapidrc.studio">support@rapidrc.studio</a> · <a href="https://rapidrc.studio">rapidrc.studio</a></p></main>
+<script>
+fetch("latest.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
+ const a=document.getElementById("dl");a.href=j.file;a.setAttribute("download",j.file);
+ const mb=j.bytes?" ("+(j.bytes/1048576).toFixed(1)+" MB)":"";a.textContent="Download version "+j.version+mb;
+ document.getElementById("ver").textContent="Version "+j.version+" \u00b7 Windows 10 and 11";
+}).catch(()=>{document.getElementById("dl").hidden=true;document.getElementById("err").hidden=false;});
+</script></body></html>
